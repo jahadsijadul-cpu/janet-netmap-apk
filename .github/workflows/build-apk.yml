@@ -30,7 +30,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Decode keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android.keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > netmap.keystore
 
       - name: Build Release APK
         run: ./gradlew assembleRelease
@@ -41,8 +41,8 @@ jobs:
             app/build/outputs/apk/release/app-release-unsigned.apk \
             app-release-aligned.apk
           $ANDROID_HOME/build-tools/34.0.0/apksigner sign \
-            --ks android.keystore \
-            --ks-key-alias android \
+            --ks netmap.keystore \
+            --ks-key-alias netmap \
             --ks-pass pass:${{ secrets.KEYSTORE_PASSWORD }} \
             --key-pass pass:${{ secrets.KEY_PASSWORD }} \
             --out janet-netmap.apk \
