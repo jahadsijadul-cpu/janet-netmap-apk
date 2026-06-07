@@ -21,18 +21,18 @@ plugins {
 }
 
 def twaManifest = [
-    applicationId: 'id.jahid.janet',
+    applicationId: 'id.jahid.janet.netmap',
     hostName: 'router.jahid.id', // The domain being opened in the TWA.
-    launchUrl: '/', // The start path for the TWA. Must be relative to the domain.
-    name: 'JANET WiFi', // The application name.
-    launcherName: 'JANET WiFi', // The name shown on the Android Launcher.
-    themeColor: '#00D4FF', // The color used for the status bar.
-    themeColorDark: '#070D1A', // The color used for the dark status bar.
-    navigationColor: '#070D1A', // The color used for the navigation bar.
-    navigationColorDark: '#070D1A', // The color used for the dark navbar.
-    navigationDividerColor: '#000000', // The navbar divider color.
-    navigationDividerColorDark: '#000000', // The dark navbar divider color.
-    backgroundColor: '#070D1A', // The color used for the splash screen background.
+    launchUrl: '/network_map.html', // The start path for the TWA. Must be relative to the domain.
+    name: 'JANET Net Map', // The application name.
+    launcherName: 'JANET Net Map', // The name shown on the Android Launcher.
+    themeColor: '#161B22', // The color used for the status bar.
+    themeColorDark: '#0D1117', // The color used for the dark status bar.
+    navigationColor: '#161B22', // The color used for the navigation bar.
+    navigationColorDark: '#0D1117', // The color used for the dark navbar.
+    navigationDividerColor: '#30363D', // The navbar divider color.
+    navigationDividerColorDark: '#30363D', // The dark navbar divider color.
+    backgroundColor: '#0D1117', // The color used for the splash screen background.
     enableNotifications: false, // Set to true to enable notification delegation.
     // Every shortcut must include the following fields:
     // - name: String that will show up in the shortcut.
@@ -52,9 +52,9 @@ def twaManifest = [
 
 android {
     compileSdkVersion 36
-    namespace "id.jahid.janet"
+    namespace "id.jahid.janet.netmap"
     defaultConfig {
-        applicationId "id.jahid.janet"
+        applicationId "id.jahid.janet.netmap"
         minSdkVersion 24
         targetSdkVersion 35
         versionCode 1

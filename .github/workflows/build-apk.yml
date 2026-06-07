@@ -1,4 +1,4 @@
-name: Build JANET WiFi APK
+name: Build JANET Net Map APK
 
 on:
   push:
@@ -45,21 +45,21 @@ jobs:
             --ks-key-alias android \
             --ks-pass pass:${{ secrets.KEYSTORE_PASSWORD }} \
             --key-pass pass:${{ secrets.KEY_PASSWORD }} \
-            --out janet-wifi.apk \
+            --out janet-netmap.apk \
             app-release-aligned.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: janet-wifi-apk
-          path: janet-wifi.apk
+          name: janet-netmap-apk
+          path: janet-netmap.apk
 
       - name: Create Release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: "JANET WiFi v${{ github.run_number }}"
-          files: janet-wifi.apk
+          name: "JANET Net Map v${{ github.run_number }}"
+          files: janet-netmap.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
